@@ -1,0 +1,8 @@
+Enter 0..9999 or English; q to quit.
+zero
+twenty-one
+one hundred and one
+nine thousand nine hundred and ninety-nine
+21
+1001
+Invalid input: Range must be 0..9999
