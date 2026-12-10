@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "D:\Undergraduate\生成式人工智能\实验\week04_flow_matching\scripts\offline_run.py", line 129, in <module>
+    run()
+    ~~~^^
+  File "D:\Undergraduate\生成式人工智能\实验\week04_flow_matching\scripts\offline_run.py", line 99, in run
+    save(dict(model=model.state_dict(),ema=ema.state_dict(),optimizer=opt.state_dict(),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              scaler=scaler.state_dict(),history=history,cpu=torch.get_rng_state(),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              gpu=torch.cuda.get_rng_state()),ck)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Undergraduate\生成式人工智能\实验\week04_flow_matching\scripts\offline_run.py", line 22, in save
+    tmp.replace(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\anaconda3\Lib\pathlib\_local.py", line 780, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'D:\\Undergraduate\\生成式人工智能\\实验\\week04_flow_matching\\outputs\\offline\\resume.tmp' -> 'D:\\Undergraduate\\生成式人工智能\\实验\\week04_flow_matching\\outputs\\offline\\resume.pt'

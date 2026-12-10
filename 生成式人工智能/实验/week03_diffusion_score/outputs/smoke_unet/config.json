@@ -1,0 +1,53 @@
+{
+  "model": {
+    "arch": "unet",
+    "base_channels": 8,
+    "time_dim": 32,
+    "dropout": 0.05
+  },
+  "diffusion": {
+    "steps": 8,
+    "schedule": "cosine"
+  },
+  "args": {
+    "arch": "unet",
+    "base_channels": 8,
+    "time_dim": 32,
+    "width": 128,
+    "depth": 6,
+    "heads": 4,
+    "mlp_ratio": 3.0,
+    "patch_size": 2,
+    "dropout": null,
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.0002,
+    "weight_decay": 0.0001,
+    "lr_warmup_steps": 500,
+    "lr_schedule": "cosine",
+    "ema_decay": 0.999,
+    "label_dropout": 0.1,
+    "min_snr_gamma": 5.0,
+    "diffusion_steps": 8,
+    "schedule": "cosine",
+    "sample_every": 10,
+    "preview_sampler": "ddim",
+    "preview_steps": 4,
+    "samples_per_digit": 1,
+    "sample_batch_size": 20,
+    "guidance_scale": 1.5,
+    "data": "../week00_setup/data",
+    "max_train": 32,
+    "max_test": 2000,
+    "num_workers": 0,
+    "device": "cpu",
+    "seed": 7,
+    "outdir": "outputs/smoke_unet",
+    "resume": null,
+    "amp": false,
+    "amp_dtype": "auto",
+    "amp_init_scale": 4096.0,
+    "max_consecutive_amp_skips": 16,
+    "dry_run": true
+  }
+}

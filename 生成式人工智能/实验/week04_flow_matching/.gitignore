@@ -1,0 +1,4 @@
+# Local training checkpoints and incomplete writes
+/outputs/offline/resume.pt
+/outputs/offline/resume_epoch_*.pt
+/outputs/offline/*.tmp

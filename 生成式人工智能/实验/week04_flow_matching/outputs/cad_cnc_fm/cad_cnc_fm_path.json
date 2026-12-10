@@ -1,0 +1,214 @@
+{
+  "note": "Flow Matching learns velocity from noisy parameters to target CAD/CNC parameters.",
+  "noise_params": {
+    "width": 0.009841226859860594,
+    "height": 1.7924732250508193,
+    "extrude_depth": -0.5482757107244352,
+    "feed_rate": -222.64795968931855,
+    "cut_depth": -0.45467078517172255,
+    "spindle_rpm": -3966.5862199858493
+  },
+  "target_params": {
+    "width": 28.0,
+    "height": 14.0,
+    "extrude_depth": 6.0,
+    "feed_rate": 750.0,
+    "cut_depth": -1.8,
+    "spindle_rpm": 14000.0
+  },
+  "target_velocity": {
+    "width": 27.990158773140138,
+    "height": 12.20752677494918,
+    "extrude_depth": 6.548275710724435,
+    "feed_rate": 972.6479596893186,
+    "cut_depth": -1.3453292148282774,
+    "spindle_rpm": 17966.58621998585
+  },
+  "records": [
+    {
+      "t": 0.0,
+      "params": {
+        "width": 0.009841226859860594,
+        "height": 1.7924732250508193,
+        "extrude_depth": -0.5482757107244352,
+        "feed_rate": -222.64795968931855,
+        "cut_depth": -0.45467078517172255,
+        "spindle_rpm": -3966.5862199858493
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": [
+        "extrude_depth is not positive yet",
+        "feed_rate is not positive yet"
+      ]
+    },
+    {
+      "t": 0.125,
+      "params": {
+        "width": 3.508611073502378,
+        "height": 3.3184140719194666,
+        "extrude_depth": 0.27025875311611924,
+        "feed_rate": -101.06696472815372,
+        "cut_depth": -0.6228369370252572,
+        "spindle_rpm": -1720.7629424876181
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": [
+        "feed_rate is not positive yet"
+      ]
+    },
+    {
+      "t": 0.25,
+      "params": {
+        "width": 7.007380920144896,
+        "height": 4.844354918788115,
+        "extrude_depth": 1.0887932169566736,
+        "feed_rate": 20.514030233011084,
+        "cut_depth": -0.791003088878792,
+        "spindle_rpm": 525.060335010613
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": []
+    },
+    {
+      "t": 0.375,
+      "params": {
+        "width": 10.506150766787412,
+        "height": 6.370295765656762,
+        "extrude_depth": 1.907327680797228,
+        "feed_rate": 142.0950251941759,
+        "cut_depth": -0.9591692407323267,
+        "spindle_rpm": 2770.883612508844
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": []
+    },
+    {
+      "t": 0.5,
+      "params": {
+        "width": 14.004920613429931,
+        "height": 7.89623661252541,
+        "extrude_depth": 2.7258621446377824,
+        "feed_rate": 263.6760201553407,
+        "cut_depth": -1.1273353925858614,
+        "spindle_rpm": 5016.706890007075
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": []
+    },
+    {
+      "t": 0.625,
+      "params": {
+        "width": 17.50369046007245,
+        "height": 9.422177459394057,
+        "extrude_depth": 3.544396608478337,
+        "feed_rate": 385.25701511650556,
+        "cut_depth": -1.295501544439396,
+        "spindle_rpm": 7262.530167505307
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": []
+    },
+    {
+      "t": 0.75,
+      "params": {
+        "width": 21.002460306714966,
+        "height": 10.948118306262705,
+        "extrude_depth": 4.362931072318891,
+        "feed_rate": 506.83801007767033,
+        "cut_depth": -1.4636676962929307,
+        "spindle_rpm": 9508.353445003537
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": []
+    },
+    {
+      "t": 0.875,
+      "params": {
+        "width": 24.501230153357483,
+        "height": 12.474059153131352,
+        "extrude_depth": 5.181465536159446,
+        "feed_rate": 628.4190050388352,
+        "cut_depth": -1.6318338481464654,
+        "spindle_rpm": 11754.176722501768
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": []
+    },
+    {
+      "t": 1.0,
+      "params": {
+        "width": 28.0,
+        "height": 14.0,
+        "extrude_depth": 6.0,
+        "feed_rate": 750.0,
+        "cut_depth": -1.8,
+        "spindle_rpm": 14000.0
+      },
+      "velocity": {
+        "width": 27.990158773140138,
+        "height": 12.20752677494918,
+        "extrude_depth": 6.548275710724435,
+        "feed_rate": 972.6479596893186,
+        "cut_depth": -1.3453292148282774,
+        "spindle_rpm": 17966.58621998585
+      },
+      "issues": []
+    }
+  ]
+}

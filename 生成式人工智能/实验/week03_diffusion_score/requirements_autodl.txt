@@ -1,0 +1,6 @@
+# Keep AutoDL's compatible CUDA torch/torchvision pair.
+torch>=2.3
+torchvision>=0.18
+numpy>=1.23
+matplotlib>=3.7
+tqdm>=4.65
