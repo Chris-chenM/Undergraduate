@@ -1,0 +1,32 @@
+{
+  "dataset": "moons",
+  "seed": 7,
+  "runs": 3,
+  "start": [
+    -2.2,
+    2.0
+  ],
+  "ddpm": {
+    "train_steps": 8000,
+    "final_raw_mse": 0.3717730357646942,
+    "diffusion_steps": 400,
+    "schedule": "cosine",
+    "nfe_per_sample": 400,
+    "params": 134914,
+    "endpoint_spread": 2.249198933442434,
+    "mean_path_length": 59.781063079833984,
+    "mean_straightness": 0.05484892800450325,
+    "seconds_per_100": 0.25116589999743155
+  },
+  "fm": {
+    "sample_steps": 80,
+    "solver": "heun",
+    "nfe_per_sample": 160,
+    "params": 133122,
+    "endpoint_spread": 0.0,
+    "run_to_run_max_diff": 0.0,
+    "mean_path_length": 1.2870179414749146,
+    "mean_straightness": 0.8215873837471008,
+    "seconds_per_100": 0.04459359999964363
+  }
+}

@@ -80,8 +80,14 @@ def predict(model: nn.Module, x: torch.Tensor, t_value: float) -> torch.Tensor:
 
 
 @torch.no_grad()
-def sample_ode(model: nn.Module, count: int, steps: int, solver: str, device: torch.device, keep_trajectory=False):
-    x = torch.randn(count, 2, device=device)
+def sample_ode(model: nn.Module, count: int, steps: int, solver: str, device: torch.device,
+               keep_trajectory=False, x0: torch.Tensor | None = None):
+    # x0 可用于复用同一批起点（例如与 DDPM 的 x_T 对比轨迹）；省略时按 count 抽高斯噪声。
+    if x0 is None:
+        x = torch.randn(count, 2, device=device)
+    else:
+        x = x0.to(device=device, dtype=torch.float32).clone()
+        count = x.shape[0]
     trajectory = [x.detach().cpu()] if keep_trajectory else None
     dt = 1.0 / steps
     for i in range(steps):

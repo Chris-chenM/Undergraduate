@@ -62,6 +62,7 @@ week04_flow_matching/
   requirements_autodl.txt
   scripts/
     train_toy_flow_matching.py
+    compare_toy_ddpm_fm.py
     train_mnist_flow_matching_unet.py
     visualize_cad_cnc_flow_matching.py
 ```
@@ -88,6 +89,24 @@ outputs/toy_flow_matching/toy_flow_matching.pt
 - initial noise
 - generated samples
 - ODE trajectories
+
+### 与第 3 周 DDPM 的采样路径对比
+
+```bash
+python scripts/compare_toy_ddpm_fm.py
+```
+
+输出：
+
+```text
+outputs/toy_compare/toy_ddpm_vs_fm.png
+outputs/toy_compare/toy_ddpm_vs_fm.json
+outputs/toy_compare/toy_ddpm.pt
+```
+
+脚本用同一份 moons 数据和同一个起点，各跑三次 DDPM 和 Flow Matching。DDPM 一侧复用 `../week03_diffusion_score/scripts/ddpm.py` 的 `Diffusion`（cosine schedule、400 步、Min-SNR 5、后验均值/方差、每步加噪）；Flow Matching 一侧直接加载 `outputs/toy_flow_matching/toy_flow_matching.pt`，不重新训练。
+
+图中黑点是共同起点：DDPM 三次落在三个不同数据点（endpoint spread ≈ 2.25），轨迹是随机游走；FM 三次路径完全重合（max diff = 0），轨迹是光滑 ODE 解。`x0_hat` 裁剪到 ±4 是第 3 周像素裁剪在连续 2D 数据上的类比；`--reuse outputs/toy_compare/toy_ddpm.pt` 可跳过 DDPM 训练。
 
 ## 4. MNIST 高质量 Flow Matching
 
