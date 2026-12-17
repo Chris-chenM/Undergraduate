@@ -13,6 +13,7 @@ void SortingVisualizer::print() const{
 		std::cout<<a[i];
 		if(i!=n-1) std::cout<<",";
 	}
+	std::cout << '\n';
 }
 
 void SortingVisualizer::inputData(){
@@ -22,7 +23,9 @@ void SortingVisualizer::inputData(){
 	}
 } 
 
-void SortingVisualizer::bubbleSort(){	
+void SortingVisualizer::bubbleSort(){
+	compareCount = 0;
+	swapCount = 0;
 	bool is_change;
 	int temp,n=a.size();
 	for(int i=0;i<n-1;i++){
@@ -47,21 +50,19 @@ void SortingVisualizer::bubbleSort(){
 		}
 		if(!is_change) break;	
 	}
-	std::cout << '\n' << '\n';
 	std::cout << "--------------------\n";	
 } 
 
 void SortingVisualizer::printResult() const{
-	std::cout << "\n--------------------\n";
-	std::cout << "\n最终排序:";
+	std::cout << "最终排序:\n";
 	print();
-	std::cout<<"\ncompareCount="<<getCompareCount()<<'\n';
+	std::cout<<"compareCount="<<getCompareCount()<<'\n';
 	std::cout<<"swapCount="<<getSwapCount()<<'\n';
 }
 
 void SortingVisualizer::printInitial() const {
 	std::cout << "--------------------\n";
-	std::cout << "\n初始数组：";
+	std::cout << "初始数组：";
 	print();
-	std::cout << '\n' << '\n';
+	std::cout << '\n';
 }
