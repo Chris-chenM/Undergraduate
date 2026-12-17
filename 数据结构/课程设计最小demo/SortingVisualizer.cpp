@@ -6,8 +6,18 @@
 #include <chrono>
 #include <thread>
 
+#ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#endif
+
 namespace {
 const int kAnimationDelayMs = 100;
+#ifdef _WIN32
+const WORD kBarColor = FOREGROUND_BLUE | FOREGROUND_INTENSITY;
+#endif
 
 void clearScreen(){
 #ifdef _WIN32
@@ -88,9 +98,37 @@ void SortingVisualizer::printInitial() const {
 }
 
 void SortingVisualizer::drawArray() const{
+	const std::string block = "¨€";
+#ifdef _WIN32
+	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+	CONSOLE_SCREEN_BUFFER_INFO csbi;
+	bool hasConsole = (hOut != INVALID_HANDLE_VALUE) && GetConsoleScreenBufferInfo(hOut, &csbi);
+	WORD originalColor = hasConsole ? csbi.wAttributes : 0;
+#endif
 	for(int i=0;i<static_cast<int>(a.size());i++){
 		int barLength = a[i] > 0 ? a[i] : 0;
-		std::cout << '[' << i << "] " << std::setw(2) << a[i] << "  " << std::string(barLength, '#') << '\n';
+		std::string bar;
+		bar.reserve(static_cast<std::size_t>(barLength) * block.size());
+		for(int k=0;k<barLength;k++){
+			bar += block;
+		}
+		std::cout << '[' << i << "] " << std::setw(2) << a[i] << "  ";
+		if (barLength > 0) {
+#ifdef _WIN32
+			if (hasConsole) {
+				std::cout.flush();
+				SetConsoleTextAttribute(hOut, kBarColor);
+			}
+#endif
+			std::cout << bar;
+#ifdef _WIN32
+			if (hasConsole) {
+				std::cout.flush();
+				SetConsoleTextAttribute(hOut, originalColor);
+			}
+#endif
+		}
+		std::cout << '\n';
 	}
 	std::cout << '\n';
 }
