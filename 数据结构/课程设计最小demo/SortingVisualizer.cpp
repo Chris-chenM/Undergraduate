@@ -1,5 +1,22 @@
 #include "SortingVisualizer.h"
 #include <iostream>
+#include <iomanip>
+#include <string>
+#include <cstdlib>
+#include <chrono>
+#include <thread>
+
+namespace {
+const int kAnimationDelayMs = 100;
+
+void clearScreen(){
+#ifdef _WIN32
+	std::system("cls");
+#else
+	std::system("clear");
+#endif
+}
+}
 
 int SortingVisualizer::getCompareCount() const{
 	return compareCount;
@@ -26,13 +43,15 @@ void SortingVisualizer::inputData(){
 void SortingVisualizer::bubbleSort(){
 	compareCount = 0;
 	swapCount = 0;
+	statusLine.clear();
 	bool is_change;
 	int temp,n=a.size();
 	for(int i=0;i<n-1;i++){
 		is_change=0;
-		std::cout<<"\n第"<<i+1<<"轮\n"; 
 		for(int j=0;j<n-i-1;j++){
-			std::cout<<"比较"<<a[j]<<"和"<<a[j+1]<<"\n";
+			int leftValue=a[j];
+			int rightValue=a[j+1];
+			bool swapped=false;
 			compareCount++;
 			if(a[j]>a[j+1]){
 				is_change=1;
@@ -40,18 +59,19 @@ void SortingVisualizer::bubbleSort(){
 				a[j+1]=a[j];
 				a[j]=temp;
 				swapCount++;
-				std::cout<<"发生交换:";
-				print();
-				std::cout<<"\n"; 
-			}else{
-				std::cout<<"无需交换\n";
+				swapped=true;
 			}
-			
+			statusLine = "第" + std::to_string(i+1) + "轮  |  比较 a[" + std::to_string(j) + "]=" +
+				std::to_string(leftValue) + " 与 a[" + std::to_string(j+1) + "]=" +
+				std::to_string(rightValue) + (swapped ? "  |  发生交换" : "  |  无需交换");
+			show();
 		}
-		if(!is_change) break;	
+		if(!is_change) break;
 	}
-	std::cout << "--------------------\n";	
-} 
+	statusLine = "排序完成";
+	show();
+	std::cout << "--------------------\n";
+}
 
 void SortingVisualizer::printResult() const{
 	std::cout << "最终排序:\n";
@@ -65,4 +85,43 @@ void SortingVisualizer::printInitial() const {
 	std::cout << "初始数组：";
 	print();
 	std::cout << '\n';
+}
+
+void SortingVisualizer::drawArray() const{
+	for(int i=0;i<static_cast<int>(a.size());i++){
+		int barLength = a[i] > 0 ? a[i] : 0;
+		std::cout << '[' << i << "] " << std::setw(2) << a[i] << "  " << std::string(barLength, '#') << '\n';
+	}
+	std::cout << '\n';
+}
+
+void SortingVisualizer::drawOutput() const {
+	const std::string line(32, '=');
+	std::cout << line << '\n';
+	if (!statusLine.empty()) {
+		std::cout << statusLine << '\n';
+	}
+	std::cout << "Comparisons : " << compareCount << '\n';
+	std::cout << "Swaps       : " << swapCount << '\n';
+	std::cout << line << '\n';
+}
+
+void SortingVisualizer::drawTitle() const {
+	const std::string line(32, '=');
+	std::cout << line << '\n';
+	std::cout << "       Sorting Visualizer\n";
+	std::cout << line << "\n\n";
+}
+
+void SortingVisualizer::draw() const {
+	drawTitle();
+	drawArray();
+	drawOutput();
+}
+
+void SortingVisualizer::show() const {
+	clearScreen();
+	draw();
+	std::cout.flush();
+	std::this_thread::sleep_for(std::chrono::milliseconds(kAnimationDelayMs));
 }

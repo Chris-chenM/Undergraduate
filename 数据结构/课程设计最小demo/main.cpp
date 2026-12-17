@@ -9,6 +9,7 @@ int main(){
 	// 展示初始数组
 	visualizer.printInitial();
 	visualizer.print();
+	visualizer.draw();
 	// 执行排序
 	visualizer.bubbleSort();
 	// 展示结果
