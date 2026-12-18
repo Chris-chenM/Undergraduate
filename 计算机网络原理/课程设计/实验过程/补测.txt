@@ -1,0 +1,155 @@
+**********************
+Windows PowerShell 脚本开始
+开始时间: 20261218104500
+用户名: 丹尼尔-奥利瓦\chenz
+RunAs 用户: 丹尼尔-奥利瓦\chenz
+配置名称: 
+计算机: 丹尼尔-奥利瓦 (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -File D:\Undergraduate\计算机网络原理\课程设计\实验过程\补测.ps1
+进程 ID: 4804
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 D:\Undergraduate\计算机网络原理\课程设计\实验过程\琛ユ祴.txt
+
+Windows IP 配置
+
+    cloud.huawei.com
+    ----------------------------------------
+    记录名称. . . . . . . : cloud.huawei.com
+    记录类型. . . . . . . : 28
+    生存时间. . . . . . . : 26
+    数据长度. . . . . . . : 16
+    部分. . . . . . . . . : 答案
+    AAAA 记录 . . . . . . : 2407:c080:1400:5c:644f:3f83:dda1:11bb
+
+
+    记录名称. . . . . . . : cloud.huawei.com
+
+Windows IP 配置
+
+已经启动了注册此计算机的所有适配器的 DNS 资源记录。任何错误都将在 15 分钟内在事件查看器中报告。
+
+Windows IP 配置
+
+已成功刷新 DNS 解析缓存。
+
+
+接口: 10.131.97.249 --- 0x17
+  Internet 地址         物理地址              类型
+  192.0.2.45            02-00-00-00-00-45     静态
+
+未找到 ARP 项。
+ 操作完成!
+===========================================================================
+接口列表
+ 13...02 50 43 e1 61 4a ......Famatech Radmin VPN Ethernet Adapter
+ 12...........................Wintun Userspace Tunnel
+ 20...........................Wintun Userspace Tunnel #2
+ 17...........................Wintun Userspace Tunnel #3
+ 14...ae f2 3c c5 b7 a3 ......Microsoft Wi-Fi Direct Virtual Adapter
+ 10...a2 f2 3c c5 b7 a3 ......Microsoft Wi-Fi Direct Virtual Adapter #2
+ 19...00 50 56 c0 00 01 ......VMware Virtual Ethernet Adapter for VMnet1
+  7...00 50 56 c0 00 08 ......VMware Virtual Ethernet Adapter for VMnet8
+ 23...ac f2 3c c5 b7 a3 ......Realtek 8852CE WiFi 6E PCI-E NIC
+ 16...00 ff 69 21 0b 43 ......Sangfor SSL VPN CS Support System VNIC
+ 26...ac f2 3c c5 b7 a4 ......Bluetooth Device (Personal Area Network)
+ 22...bc fc e7 ed 8f 85 ......Realtek PCIe GbE Family Controller
+  1...........................Software Loopback Interface 1
+ 18...00 00 00 00 00 00 00 e0 Microsoft Teredo Tunneling Adapter
+ 53...00 15 5d d4 f1 1d ......Hyper-V Virtual Ethernet Adapter
+===========================================================================
+
+IPv4 路由表
+===========================================================================
+活动路由:
+网络目标        网络掩码          网关       接口   跃点数
+       192.0.2.45  255.255.255.255    10.131.97.206    10.131.97.249     80
+===========================================================================
+永久路由:
+  无
+
+IPv6 路由表
+===========================================================================
+活动路由:
+  无
+永久路由:
+  无
+ 操作完成!
+===========================================================================
+接口列表
+ 13...02 50 43 e1 61 4a ......Famatech Radmin VPN Ethernet Adapter
+ 12...........................Wintun Userspace Tunnel
+ 20...........................Wintun Userspace Tunnel #2
+ 17...........................Wintun Userspace Tunnel #3
+ 14...ae f2 3c c5 b7 a3 ......Microsoft Wi-Fi Direct Virtual Adapter
+ 10...a2 f2 3c c5 b7 a3 ......Microsoft Wi-Fi Direct Virtual Adapter #2
+ 19...00 50 56 c0 00 01 ......VMware Virtual Ethernet Adapter for VMnet1
+  7...00 50 56 c0 00 08 ......VMware Virtual Ethernet Adapter for VMnet8
+ 23...ac f2 3c c5 b7 a3 ......Realtek 8852CE WiFi 6E PCI-E NIC
+ 16...00 ff 69 21 0b 43 ......Sangfor SSL VPN CS Support System VNIC
+ 26...ac f2 3c c5 b7 a4 ......Bluetooth Device (Personal Area Network)
+ 22...bc fc e7 ed 8f 85 ......Realtek PCIe GbE Family Controller
+  1...........................Software Loopback Interface 1
+ 18...00 00 00 00 00 00 00 e0 Microsoft Teredo Tunneling Adapter
+ 53...00 15 5d d4 f1 1d ......Hyper-V Virtual Ethernet Adapter
+===========================================================================
+
+IPv4 路由表
+===========================================================================
+活动路由:
+网络目标        网络掩码          网关       接口   跃点数
+       192.0.2.45  255.255.255.255    10.131.97.206    10.131.97.249     85
+===========================================================================
+永久路由:
+  无
+
+IPv6 路由表
+===========================================================================
+活动路由:
+  无
+永久路由:
+  无
+ 操作完成!
+===========================================================================
+接口列表
+ 13...02 50 43 e1 61 4a ......Famatech Radmin VPN Ethernet Adapter
+ 12...........................Wintun Userspace Tunnel
+ 20...........................Wintun Userspace Tunnel #2
+ 17...........................Wintun Userspace Tunnel #3
+ 14...ae f2 3c c5 b7 a3 ......Microsoft Wi-Fi Direct Virtual Adapter
+ 10...a2 f2 3c c5 b7 a3 ......Microsoft Wi-Fi Direct Virtual Adapter #2
+ 19...00 50 56 c0 00 01 ......VMware Virtual Ethernet Adapter for VMnet1
+  7...00 50 56 c0 00 08 ......VMware Virtual Ethernet Adapter for VMnet8
+ 23...ac f2 3c c5 b7 a3 ......Realtek 8852CE WiFi 6E PCI-E NIC
+ 16...00 ff 69 21 0b 43 ......Sangfor SSL VPN CS Support System VNIC
+ 26...ac f2 3c c5 b7 a4 ......Bluetooth Device (Personal Area Network)
+ 22...bc fc e7 ed 8f 85 ......Realtek PCIe GbE Family Controller
+  1...........................Software Loopback Interface 1
+ 18...00 00 00 00 00 00 00 e0 Microsoft Teredo Tunneling Adapter
+ 53...00 15 5d d4 f1 1d ......Hyper-V Virtual Ethernet Adapter
+===========================================================================
+
+IPv4 路由表
+===========================================================================
+活动路由:
+  无
+永久路由:
+  无
+
+IPv6 路由表
+===========================================================================
+活动路由:
+  无
+永久路由:
+  无
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261218104505
+**********************

@@ -1,0 +1,97 @@
+﻿04 RIP动态路由
+设备选 2960 和 Router-PT，连线用自动选择。节点显示名加 CZY45- 前缀。
+PC1 192.168.10.2/24 网关 192.168.10.1 —— R1 FastEthernet0/0
+R1 FastEthernet1/0 —— R2 FastEthernet0/0
+R2 FastEthernet1/0 —— R3 FastEthernet0/0
+R3 FastEthernet1/0 —— R4 FastEthernet0/0
+R4 FastEthernet1/0 —— PC2 192.168.40.2/24 网关 192.168.40.1
+R1 FastEthernet6/0 —— R4 FastEthernet6/0
+
+每台设备进入 CLI，若询问初始配置对话，输入 no。分设备粘贴以下命令。
+
+【CZY45-R1】
+enable
+configure terminal
+hostname CZY45-R1
+interface FastEthernet0/0
+ip address 192.168.10.1 255.255.255.0
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+interface FastEthernet6/0
+ip address 10.0.14.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.10.0
+end
+write memory
+【CZY45-R2】
+enable
+configure terminal
+hostname CZY45-R2
+interface FastEthernet0/0
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 10.0.23.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+end
+write memory
+【CZY45-R3】
+enable
+configure terminal
+hostname CZY45-R3
+interface FastEthernet0/0
+ip address 10.0.23.2 255.255.255.252
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 10.0.34.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+end
+write memory
+【CZY45-R4】
+enable
+configure terminal
+hostname CZY45-R4
+interface FastEthernet0/0
+ip address 10.0.34.2 255.255.255.252
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 192.168.40.1 255.255.255.0
+no shutdown
+exit
+interface FastEthernet6/0
+ip address 10.0.14.2 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.40.0
+end
+write memory
+
+验证步骤与预期
+各路由器 show ip interface brief 和 show ip route。PC1 ping 192.168.40.2，再 tracert 192.168.40.2。
+预期 R1 → R4。将 R1 FastEthernet6/0 shutdown，等待收敛后应经 R2、R3。最后 no shutdown 恢复直连，复查路由。
