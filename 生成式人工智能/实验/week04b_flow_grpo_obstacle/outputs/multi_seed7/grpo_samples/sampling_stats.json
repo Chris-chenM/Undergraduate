@@ -1,0 +1,23 @@
+{
+  "checkpoint": "D:\\Undergraduate\\生成式人工智能\\实验\\week04b_flow_grpo_obstacle\\outputs\\multi_seed7\\grpo_best.pt",
+  "sampler": "ode",
+  "seed": 1234,
+  "count": 128,
+  "sampling_seconds": 0.14135829999997895,
+  "seconds_per_path": 0.0011043617187498356,
+  "feasible_rate": 1.0,
+  "task_success_rate": 1.0,
+  "parameter_count": 86608,
+  "task_config": {
+    "modes": 8,
+    "intermediate_points": 96,
+    "robot_radius": 0.025,
+    "target_clearance": 0.07,
+    "reward_buffer": 0.015,
+    "scene_type": "multi",
+    "obstacle_count": 4,
+    "map_width": 3.6,
+    "map_height": 1.8
+  },
+  "animation_selection": "raw sample 0, no reward-based selection"
+}

@@ -1,0 +1,22 @@
+{
+  "parameter_count": 86608,
+  "training_seconds": 17.47015609999994,
+  "demonstrations": 12288,
+  "demonstration_feasible_rate": 1.0,
+  "demonstration_new_margin_success": 0.6809896230697632,
+  "demonstration_mean_length": 4.101775646209717,
+  "task_config": {
+    "modes": 8,
+    "intermediate_points": 96,
+    "robot_radius": 0.025,
+    "target_clearance": 0.07,
+    "reward_buffer": 0.015,
+    "scene_type": "multi",
+    "obstacle_count": 4,
+    "map_width": 3.6,
+    "map_height": 1.8
+  },
+  "validation_success": 0.724609375,
+  "validation_feasible": 0.97265625,
+  "validation_reward": 4.894529819488525
+}

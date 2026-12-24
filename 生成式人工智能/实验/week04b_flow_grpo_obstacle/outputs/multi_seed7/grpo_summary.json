@@ -1,0 +1,8 @@
+{
+  "training_seconds_including_validation": 26.78927580000004,
+  "rollout_generated_paths": 204800,
+  "rollout_nfe_per_path": 12,
+  "reference_parameter_count": 86608,
+  "selection_rule": "validation_success + 0.1*validation_feasible + 0.02*validation_reward",
+  "best_selection_score": 1.2089222240447999
+}

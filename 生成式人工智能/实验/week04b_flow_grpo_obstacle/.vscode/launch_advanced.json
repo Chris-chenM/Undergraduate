@@ -1,0 +1,127 @@
+{
+    "version": "0.2.0",
+    "description": "Previous multi-entry configuration, retained for reference only.",
+    "configurations": [
+        {
+            "name": "01 CPU - Quick Debug (not quality evaluation)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/run_demo.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "MPLBACKEND": "Agg"
+            },
+            "args": [
+                "--task", "multi", "--stage", "all", "--device", "cpu",
+                "--threads", "2", "--hidden", "64",
+                "--fm-steps", "20", "--grpo-steps", "2",
+                "--train-scenes", "8", "--demos-per-scene", "8",
+                "--fm-batch", "16", "--contexts-per-batch", "2",
+                "--group-size", "4", "--rollout-steps", "4",
+                "--update-epochs", "1", "--minibatch", "32",
+                "--validation-scenes", "2", "--validation-candidates", "4",
+                "--test-scenes", "2", "--eval-candidates", "8",
+                "--eval-steps", "8", "--best-of", "4",
+                "--validate-every", "1", "--log-every", "1",
+                "--no-planner", "--outdir", "outputs/vscode_smoke"
+            ]
+        },
+        {
+            "name": "02 CPU - FM Pretrain (full)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/run_demo.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "MPLBACKEND": "Agg"
+            },
+            "args": [
+                "--task", "multi", "--stage", "pretrain", "--device", "cpu",
+                "--threads", "2", "--seed", "7",
+                "--outdir", "outputs/vscode_full"
+            ]
+        },
+        {
+            "name": "03 CPU - GRPO Finetune (requires 02)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/run_demo.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "MPLBACKEND": "Agg"
+            },
+            "args": [
+                "--task", "multi", "--stage", "grpo", "--device", "cpu",
+                "--threads", "2", "--seed", "7",
+                "--outdir", "outputs/vscode_full"
+            ]
+        },
+        {
+            "name": "04 CPU - Evaluate (requires 02 and 03)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/run_demo.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "MPLBACKEND": "Agg"
+            },
+            "args": [
+                "--task", "multi", "--stage", "evaluate", "--device", "cpu",
+                "--threads", "2", "--seed", "7",
+                "--outdir", "outputs/vscode_full"
+            ]
+        },
+        {
+            "name": "05 CPU - Sample Trained Example (no training)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/sample_trajectories.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "MPLBACKEND": "Agg"
+            },
+            "args": [
+                "--checkpoint", "outputs/multi_cpu_seed7/grpo_best.pt",
+                "--device", "cpu", "--threads", "2",
+                "--sampler", "ode", "--steps", "40", "--count", "16",
+                "--scenes", "1", "--animate",
+                "--outdir", "outputs/vscode_trained_preview"
+            ]
+        },
+        {
+            "name": "06 CPU - Sample My Full Model (requires 03)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/sample_trajectories.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "MPLBACKEND": "Agg"
+            },
+            "args": [
+                "--checkpoint", "outputs/vscode_full/grpo_best.pt",
+                "--device", "cpu", "--threads", "2",
+                "--sampler", "ode", "--steps", "40", "--count", "16",
+                "--scenes", "1", "--animate",
+                "--outdir", "outputs/vscode_full/samples"
+            ]
+        }
+    ]
+}
