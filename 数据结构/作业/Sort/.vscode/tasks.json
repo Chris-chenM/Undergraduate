@@ -1,0 +1,17 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Sort: build main.cpp",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile", "-NonInteractive", "-Command",
+                "$ErrorActionPreference = 'Stop'; $build = Join-Path $env:TEMP 'Sort-ucrt64-debug'; New-Item -ItemType Directory -Force -Path $build | Out-Null; Copy-Item -LiteralPath 'main.cpp','LinkList.cpp' -Destination $build; Push-Location -LiteralPath $build; try { & 'C:/msys64/ucrt64/bin/g++.exe' -g -O0 -finput-charset=GBK -fexec-charset=UTF-8 main.cpp -o main.exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } finally { Pop-Location }; Copy-Item -LiteralPath (Join-Path $build 'main.exe') -Destination './main.exe'"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$gcc",
+            "group": { "kind": "build", "isDefault": true }
+        }
+    ]
+}
