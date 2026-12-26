@@ -160,7 +160,7 @@ void printRec(const Node* p) {
 
 # <font color="#d83931">五、错题整理</font>
 
-## 空表为什么会访问越界？
+## <font color="#d83931">· 空表为什么会访问越界？</font>
 
 原先用 `while (cur->next != nullptr)`，空表中 `cur` 已经为空，读取 `cur->next` 就会出错。改用 `while (cur)` 后，空表直接返回空指针，尾结点也能在循环内处理。
 

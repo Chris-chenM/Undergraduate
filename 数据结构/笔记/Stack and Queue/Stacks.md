@@ -79,6 +79,8 @@ bool pop(Node*& top, int& x) {
 
 # <font color="#d83931">四、错题整理</font>
 
+## <font color="#d83931">· push 和 pop 分别是什么操作？出栈时能先移动栈顶指针吗？</font>
+
 **`push` 入栈，`pop` 出栈。** 若栈中只剩一个元素，`top = 0`，此时先执行 `--top` 再读取数组就会访问 `data[-1]`。正确顺序是 `x = data[top--]`，并且要先判空。
 
 ---

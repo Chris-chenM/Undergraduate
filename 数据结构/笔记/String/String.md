@@ -81,7 +81,7 @@ int indexBF(const std::string& s, const std::string& t) {
 
 # <font color="#d83931">四、错题整理</font>
 
-## 为什么最坏时间复杂度是 O(nm)？
+## <font color="#d83931">· 为什么最坏时间复杂度是 O(nm)？</font>
 
 设主串长度为 \$n\$，模式串长度为 \$m\$。例如在 `"aaaaaaaa"` 中查找 `"aaab"`，前几个起点都会先匹配三个 `'a'`，直到比较 `'b'` 时才失败。换一个起点后，刚刚比较过的那些 `'a'` 又要重新比较。
 

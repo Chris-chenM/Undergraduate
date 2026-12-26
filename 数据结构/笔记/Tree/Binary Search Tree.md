@@ -62,7 +62,7 @@ const BSTNode* Search(const BSTNode* p, int key) {
 
 # <font color="#d83931">四、错题整理</font>
 
-## 只比较直接孩子就够了吗？
+## <font color="#d83931">· 只比较直接孩子就够了吗？</font>
 
 根为 8，左孩子为 3，3 的右孩子为 9。虽然 $3<8$、$9>3$，但 9 位于 8 的左子树中，违反了整棵左子树都小于根的条件。
 
