@@ -1,0 +1,235 @@
+06 企业增强网络（CZY45 科技公司）
+
+一、方案说明
+在 05 企业综合网络的基础上扩展为“总部 + 分公司 + 外部服务器”的小型企业网：
+1. 总部有两台接入交换机 SW1、SW2，三个部门 VLAN 10（研发）、VLAN 20（市场）、VLAN 30（财务）跨两台交换机；另设 VLAN 40 内部服务器区。
+2. R1 是总部核心网关：Fa0/0 接 SW1 的 Trunk，用四个子接口做 VLAN 10/20/30/40 的网关；Fa1/0 接出口路由器 R2，Fa6/0 接分公司路由器 R3。
+3. R2 是边界出口：Fa0/0 为 inside，Fa1/0 为 outside，对 192.168.0.0/16 做 NAT/PAT，再直连模拟外部服务器 Server2（203.0.113.2）。
+4. R3 是分公司路由器：Fa0/0 接分公司 PC7，Fa1/0 经 10.0.13.0/30 接 R1；R1 与 R3 运行 RIPv2，动态交换总部与分公司的路由。
+5. 访问控制：财务部 VLAN 30 访问研发部 VLAN 10 的流量在 R1 的 Fa0/0.30 入方向被扩展 ACL 100 拒绝；其他流量放行。
+
+二、设备与连线
+设备型号：Packet Tracer 5.3.2 的 Router-PT ×3、2960-24TT ×2、PC-PT ×7、Server-PT ×2（共 14 台设备、13 条链路）。
+节点显示名统一加 CZY45- 前缀。
+
+SW1：
+  Fa0/1 —— PC1（研发部，VLAN 10）
+  Fa0/2 —— PC2（市场部，VLAN 20）
+  Fa0/3 —— PC3（财务部，VLAN 30）
+  Fa0/4 —— Server1（内部服务器，VLAN 40）
+  Fa0/23 —— SW2 Fa0/24（Trunk，允许 VLAN 10,20,30）
+  Fa0/24 —— R1 Fa0/0（Trunk，允许 VLAN 10,20,30,40）
+SW2：
+  Fa0/1 —— PC4（研发部，VLAN 10）
+  Fa0/2 —— PC5（市场部，VLAN 20）
+  Fa0/3 —— PC6（财务部，VLAN 30）
+  Fa0/24 —— SW1 Fa0/23（Trunk）
+R1：
+  Fa0/0 —— SW1 Fa0/24（802.1Q Trunk）
+  Fa1/0 —— R2 Fa0/0（10.0.12.0/30，R1 .1，R2 .2）
+  Fa6/0 —— R3 Fa1/0（10.0.13.0/30，R1 .1，R3 .2）
+R2：
+  Fa0/0 —— R1 Fa1/0（10.0.12.2/30）
+  Fa1/0 —— Server2（203.0.113.1/24）
+R3：
+  Fa0/0 —— PC7（192.168.50.1/24 为网关）
+  Fa1/0 —— R1 Fa6/0（10.0.13.2/30）
+
+三、地址规划
+PC1  研发部  VLAN 10  192.168.10.11/24  网关 192.168.10.1  （接 SW1）
+PC2  市场部  VLAN 20  192.168.20.11/24  网关 192.168.20.1  （接 SW1）
+PC3  财务部  VLAN 30  192.168.30.11/24  网关 192.168.30.1  （接 SW1）
+PC4  研发部  VLAN 10  192.168.10.12/24  网关 192.168.10.1  （接 SW2）
+PC5  市场部  VLAN 20  192.168.20.12/24  网关 192.168.20.1  （接 SW2）
+PC6  财务部  VLAN 30  192.168.30.12/24  网关 192.168.30.1  （接 SW2）
+Server1  内部服务器  VLAN 40  192.168.40.10/24  网关 192.168.40.1（接 SW1 Fa0/4）
+PC7  分公司  192.168.50.2/24  网关 192.168.50.1（接 R3 Fa0/0）
+Server2  模拟外部服务器  203.0.113.2/24  网关 203.0.113.1（接 R2 Fa1/0）
+
+四、设备配置命令
+打开 06 企业增强网络.pkt 后，各设备已经保存了下列配置；下面命令也用于重建或检查。
+【CZY45-SW1】
+enable
+configure terminal
+hostname CZY45-SW1
+vlan 10
+name V10
+exit
+vlan 20
+name V20
+exit
+vlan 30
+name V30
+exit
+vlan 40
+name V40
+exit
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+exit
+interface FastEthernet0/2
+switchport mode access
+switchport access vlan 20
+exit
+interface FastEthernet0/3
+switchport mode access
+switchport access vlan 30
+exit
+interface FastEthernet0/4
+switchport mode access
+switchport access vlan 40
+exit
+interface FastEthernet0/23
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+exit
+interface FastEthernet0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40
+exit
+end
+write memory
+
+【CZY45-SW2】
+enable
+configure terminal
+hostname CZY45-SW2
+vlan 10
+name V10
+exit
+vlan 20
+name V20
+exit
+vlan 30
+name V30
+exit
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+exit
+interface FastEthernet0/2
+switchport mode access
+switchport access vlan 20
+exit
+interface FastEthernet0/3
+switchport mode access
+switchport access vlan 30
+exit
+interface FastEthernet0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+exit
+end
+write memory
+
+【CZY45-R1】
+enable
+configure terminal
+hostname CZY45-R1
+access-list 100 deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+access-list 100 permit ip any any
+interface FastEthernet0/0
+no shutdown
+exit
+interface FastEthernet0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+exit
+interface FastEthernet0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+exit
+interface FastEthernet0/0.30
+encapsulation dot1Q 30
+ip address 192.168.30.1 255.255.255.0
+ip access-group 100 in
+exit
+interface FastEthernet0/0.40
+encapsulation dot1Q 40
+ip address 192.168.40.1 255.255.255.0
+exit
+interface FastEthernet1/0
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+interface FastEthernet6/0
+ip address 10.0.13.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.10.0
+network 192.168.20.0
+network 192.168.30.0
+network 192.168.40.0
+exit
+ip route 0.0.0.0 0.0.0.0 10.0.12.2
+end
+write memory
+
+【CZY45-R2】
+enable
+configure terminal
+hostname CZY45-R2
+interface FastEthernet0/0
+ip address 10.0.12.2 255.255.255.252
+ip nat inside
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 203.0.113.1 255.255.255.0
+ip nat outside
+no shutdown
+exit
+access-list 1 permit 192.168.0.0 0.0.255.255
+ip nat inside source list 1 interface FastEthernet1/0 overload
+ip route 192.168.0.0 255.255.0.0 10.0.12.1
+end
+write memory
+
+【CZY45-R3】
+enable
+configure terminal
+hostname CZY45-R3
+interface FastEthernet0/0
+ip address 192.168.50.1 255.255.255.0
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 10.0.13.2 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.50.0
+exit
+ip route 0.0.0.0 0.0.0.0 10.0.13.1
+end
+write memory
+
+【PC 与服务器】
+PC1～PC7、Server1、Server2 在 Desktop → IP Configuration 中按“三、地址规划”填写 IP 地址、子网掩码 255.255.255.0 和默认网关即可，不需要在 PC 上运行任何配置命令。
+
+五、验证步骤与预期结果
+1. 打开 .pkt 后等待约 30～40 秒，让生成树端口变绿、RIP 完成收敛；播放中的 Realtime 模式即可。
+2. SW1、SW2：show vlan brief；show interfaces trunk。SW1 Fa0/23 与 SW2 Fa0/24 只允许 VLAN 10、20、30；SW1 Fa0/24 接 R1，额外允许 VLAN 40。
+3. R1：show ip interface brief；show ip route。应有 192.168.10.0/24、192.168.20.0/24、192.168.30.0/24、192.168.40.0/24 四个直连网段、10.0.12.0/30 与 10.0.13.0/30，RIP 路由 R 192.168.50.0/24 经 10.0.13.2，默认路由 S* 0.0.0.0/0 经 10.0.12.2。
+4. R2：show ip route；show ip nat translations。路由应有直连 10.0.12.0/30、203.0.113.0/24 和静态汇总 192.168.0.0/16 经 10.0.12.1。PC1 ping 203.0.113.2 后再看 NAT 表，应看到 192.168.10.11 被转换为 203.0.113.1（ICMP 表项冒号后为回显标识符）。
+5. R3：show ip route。应有 RIP 学到的 10.0.12.0/30、192.168.10.0/24、192.168.20.0/24、192.168.30.0/24、192.168.40.0/24，下一跳 10.0.13.1；默认路由经 10.0.13.1。
+6. PC1 连通性测试：
+   ping 192.168.10.1（网关）应通；
+   ping 192.168.10.12（PC4，同 VLAN 跨交换机，只经二层 Trunk）应通，TTL=128；
+   ping 192.168.20.11（PC2，跨 VLAN，经 R1 单臂路由）应通，TTL=127；
+   ping 192.168.40.10（Server1，VLAN 40）应通，TTL=127；
+   ping 203.0.113.2（Server2，经 R1→R2 NAT）应通，TTL=126；
+   ping 192.168.50.2（PC7，经 R1→R3，RIP 学到路由）应通，TTL=126。
+   说明：设备刚通或 ARP 缓存为空时，首包（或前两包）可能超时，再 ping 一次通常会稳定收到全部回复；仅凭首包超时无法断定是 ARP 解析还是路由尚未收敛。
+7. PC3（财务部）→ PC1（研发部）：ping 192.168.10.11 应失败，网关 192.168.30.1 返回 Destination host unreachable，丢包 100%，这是 ACL 100 生效的结果。
+8. PC3（财务部）→ Server1 192.168.40.10 应成功，4/4，TTL=127；→ Server2 203.0.113.2 也应成功，4/4，TTL=126。该 ACL 按报文方向匹配，研发主动 ping 财务时，财务返回研发的应答也会被拒绝。这一反向场景为配置推断，未实测。
+
+设计边界：本文件是 Cisco Packet Tracer 5.3.2 教学仿真。NAT 使用模拟公网地址 203.0.113.0/24，不代表真实互联网接入能力；未配置 HTTP/DNS/无线等上层服务。

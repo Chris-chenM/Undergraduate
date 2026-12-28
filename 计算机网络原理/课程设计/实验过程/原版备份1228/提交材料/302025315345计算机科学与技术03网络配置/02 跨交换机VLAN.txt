@@ -1,0 +1,80 @@
+﻿02 跨交换机VLAN
+设备选 2960 和 Router-PT，连线用自动选择。节点显示名加 CZY45- 前缀。
+各 PC 掩码 /24，网关留空。
+PC1  192.168.10.1  SW1 Fa0/1
+PC2  192.168.20.1  SW1 Fa0/2
+PC3  192.168.30.1  SW1 Fa0/3
+PC4  192.168.10.2  SW2 Fa0/1
+PC5  192.168.20.2  SW2 Fa0/2
+PC6  192.168.30.2  SW2 Fa0/3
+SW1 Fa0/24 —— SW2 Fa0/24
+
+每台设备进入 CLI，若询问初始配置对话，输入 no。分设备粘贴以下命令。
+
+【CZY45-SW1】
+enable
+configure terminal
+hostname CZY45-SW1
+vlan 10
+name V10
+exit
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+vlan 20
+name V20
+exit
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+vlan 30
+name V30
+exit
+interface fa0/3
+switchport mode access
+switchport access vlan 30
+exit
+interface fa0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+exit
+end
+write memory
+【CZY45-SW2】
+enable
+configure terminal
+hostname CZY45-SW2
+vlan 10
+name V10
+exit
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+vlan 20
+name V20
+exit
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+vlan 30
+name V30
+exit
+interface fa0/3
+switchport mode access
+switchport access vlan 30
+exit
+interface fa0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+exit
+end
+write memory
+
+验证步骤与预期
+show vlan brief
+show interfaces trunk
+PC1 ping 192.168.10.2 应成功，ping 192.168.20.1 应失败。再分别验证 VLAN20、30 内两台主机互通。

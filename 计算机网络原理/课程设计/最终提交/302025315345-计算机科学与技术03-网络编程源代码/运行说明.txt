@@ -1,0 +1,19 @@
+使用 Windows、Python 3 和可用的 Npcap 或 WinPcap 驱动。
+在本目录打开终端，执行 python -m pip install scapy==2.8.0
+运行 python ip_capture.py WLAN
+若使用有线接口，把 WLAN 换成 ipconfig 显示的网卡名称。
+要复现 ICMP 实验，先用 ipconfig 查看当前默认网关。
+例如本次网关为 10.131.97.206，先执行 python ip_capture.py WLAN 10.131.97.206
+另开终端，在 15 秒内执行 ping -n 3 -l 32 -i 32 10.131.97.206
+每次最多捕获 6 个 IPv4 包。若驱动限制普通用户抓包，使用管理员终端。
+
+可选功能（在本文件夹内打开终端）
+python ip_capture.py --list                 查看网卡名称和地址
+python ip_capture.py WLAN 10.131.97.206 --icmp
+请用当前网关替换示例 IP，含空格的网卡名用双引号包围。
+python ip_capture.py --demo                 构造 UDP 分片，偏移 3 表示 24 字节
+python test_ip.py                           运行六组离线测试
+
+后两项仅用 Python 3 标准库。测试样例专用于字段解析，不作现场抓包证据。
+decode_ip 检查版本及长度并返回字段，parse_ip 负责格式化。标志从高到低为保留位、DF、MF。
+程序不校验首部校验和、不重组分片。实时模式退出码 0 表示已捕获，1 表示超时无包，2 表示参数或环境错误。
