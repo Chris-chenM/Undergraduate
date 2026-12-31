@@ -164,5 +164,3 @@ void printRec(const Node* p) {
 
 原先用 `while (cur->next != nullptr)`，空表中 `cur` 已经为空，读取 `cur->next` 就会出错。改用 `while (cur)` 后，空表直接返回空指针，尾结点也能在循环内处理。
 
----
-[Notion 原笔记 · Linked List](https://app.notion.com/p/416c46251b8b8097a8cbe5663c967767)

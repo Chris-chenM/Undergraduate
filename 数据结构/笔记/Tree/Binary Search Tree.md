@@ -59,14 +59,3 @@ const BSTNode* Search(const BSTNode* p, int key) {
 ```
 
 依次插入 8、3、10、6。查找 6 时，先由 8 向左走到 3，再由 3 向右走到 6。中序遍历得到 `3 6 8 10`，正好按关键字升序排列。
-
-# <font color="#d83931">四、错题整理</font>
-
-## <font color="#d83931">· 只比较直接孩子就够了吗？</font>
-
-根为 8，左孩子为 3，3 的右孩子为 9。虽然 $3<8$、$9>3$，但 9 位于 8 的左子树中，违反了整棵左子树都小于根的条件。
-
-相关笔记　[[Binary Tree]] · [[Binary tree traversal]]
-
----
-[Notion 原笔记 · Binary Search Tree](https://app.notion.com/p/426c46251b8b806db6b6c2e73f6db25d)
